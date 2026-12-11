@@ -53,15 +53,16 @@ These checks remain manual until hosted credentials and devices are available. N
 
 Executed locally on 12 December 2026:
 
-| Check                                                  | Observed result                                |
-| ------------------------------------------------------ | ---------------------------------------------- |
-| Strict TypeScript                                      | Passed                                         |
-| Vitest engines, storage, sync protocol, and PostgreSQL | 59 tests passed across 5 files                 |
-| Chromium desktop and mobile browser workflows          | 16 tests passed                                |
-| Production build and PWA generation                    | Passed                                         |
-| Cloudflare static-assets deployment dry run            | Passed; no deployment published                |
-| Source/build credential pattern scan                   | Passed                                         |
-| npm dependency audit                                   | 0 known vulnerabilities at the time of the run |
-| Formatting check                                       | Passed                                         |
+| Check                                                  | Observed result                                                                        |
+| ------------------------------------------------------ | -------------------------------------------------------------------------------------- |
+| Deployment configuration tests                         | 6 Node test-runner tests passed; missing/unsafe public configuration blocks publishing |
+| Strict TypeScript                                      | Passed                                                                                 |
+| Vitest engines, storage, sync protocol, and PostgreSQL | 59 tests passed across 5 files                                                         |
+| Chromium desktop and mobile browser workflows          | 16 tests passed                                                                        |
+| Production build and PWA generation                    | Passed                                                                                 |
+| Cloudflare static-assets deployment dry run            | Passed; no deployment published                                                        |
+| Source/build credential pattern scan                   | Passed                                                                                 |
+| npm dependency audit                                   | 0 known vulnerabilities at the time of the run                                         |
+| Formatting check                                       | Passed                                                                                 |
 
 The local runtime was Node 25.2.1 on macOS. CI uses Node 24 on Linux. These results do not establish compatibility with every older Intel macOS release. See GitHub Actions for the results on the pushed commit; local success does not guarantee a later remote job succeeds.

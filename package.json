@@ -14,12 +14,14 @@
     "test:watch": "vitest",
     "test:e2e": "playwright test",
     "typecheck": "tsc -b",
-    "check": "npm run typecheck && npm run test && npm run build",
+    "check": "npm run typecheck && npm run test && npm run test:setup && npm run build",
     "security:scan": "node scripts/verification/secrets.mjs",
     "format": "prettier --write src tests docs scripts *.ts *.json *.jsonc *.md .github",
     "format:check": "prettier --check src tests docs scripts *.ts *.json *.jsonc *.md .github",
-    "deploy": "npm run build && wrangler deploy",
-    "deploy:check": "npm run build && wrangler deploy --dry-run"
+    "deploy": "npm run deploy:ready && npm run build && npm run security:scan && wrangler deploy",
+    "deploy:check": "npm run build && wrangler deploy --dry-run",
+    "deploy:ready": "node scripts/verification/deploy-ready.mjs",
+    "test:setup": "node --test tests/deployment/*.test.mjs"
   },
   "dependencies": {
     "@hookform/resolvers": "^7.0.13",

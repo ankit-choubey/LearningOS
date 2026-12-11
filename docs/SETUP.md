@@ -96,6 +96,8 @@ npx wrangler login
 npm run deploy
 ```
 
+The deployment command now refuses to publish when the public database configuration is missing, malformed, or contains a privileged key. `npm run deploy:ready` checks configuration format without publishing; it does not prove authentication or database connectivity.
+
 3. Complete Cloudflare login yourself in the browser. The publish command uses your local `.env.local` at build time. Keep the values public-client-only.
 4. Save the HTTPS `workers.dev` URL returned by deployment. You do not need a paid custom domain.
 5. In Supabase URL Configuration, change Site URL to that deployed URL and add it as an exact allowed redirect URL. Keep the local URL if you still develop locally.
